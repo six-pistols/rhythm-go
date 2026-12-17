@@ -2,13 +2,13 @@
 // signal. Each open serves the kept copy and fetches a fresh one behind it: a publish shows from the next open.
 // Your data never passes through here: the data server (or OneDrive) and the sign-in are other sites, fetched by the page itself.
 "use strict";
-const KEEP = "rgym-shell-v13";
+const KEEP = "rgym-shell-v14";
 // The page and its files as they are named once published: gym/* and the shared web files all sit in the repo root.
 const SHELL = [
-  "./", "style.css?v=202612170751", "phone.css?v=202612170751", "lift-page.css?v=202612170751", "history.css?v=202612170751", "gym.css?v=202612170751", "onboarding.css?v=202612170751", "tab-strength.css?v=202612170751", "tab-body.css?v=202612170751", "gym-tabs.css?v=202612170751", "config.js?v=202612170751", "exercises.js?v=202612170751", "logic.js?v=202612170751",
-  "lift-guide.js?v=202612170751", "lift-page.js?v=202612170751", "history.js?v=202612170751", "cloud.js?v=202612170751", "rhythm-data.js?v=202612170751", "privacy.js?v=202612170751", "coach-util.js?v=202612170751", "coach-targets.js?v=202612170751", "coach-body.js?v=202612170751", "coach-adapt.js?v=202612170751",
-  "coach-pages.js?v=202612170751", "coach.js?v=202612170751", "coach-program.js?v=202612170751", "gym-ui.js?v=202612170751", "app-gym.js?v=202612170751", "session.js?v=202612170751", "tab-strength.js?v=202612170751", "tab-body.js?v=202612170751", "tabs.js?v=202612170751", "tab-schedule.js?v=202612170751", "tab-train.js?v=202612170751", "tab-coach.js?v=202612170751",
-  "onboarding.js?v=202612170751", "settings.js?v=202612170751", "account.js?v=202612170751", "icon-192.png?v=202612170751", "apple-touch-icon.png?v=202612170751", "manifest.webmanifest"
+  "./", "style.css?v=202612170754", "phone.css?v=202612170754", "lift-page.css?v=202612170754", "history.css?v=202612170754", "gym.css?v=202612170754", "onboarding.css?v=202612170754", "tab-strength.css?v=202612170754", "tab-body.css?v=202612170754", "gym-tabs.css?v=202612170754", "config.js?v=202612170754", "exercises.js?v=202612170754", "logic.js?v=202612170754",
+  "lift-guide.js?v=202612170754", "lift-page.js?v=202612170754", "history.js?v=202612170754", "cloud.js?v=202612170754", "rhythm-data.js?v=202612170754", "privacy.js?v=202612170754", "coach-util.js?v=202612170754", "coach-targets.js?v=202612170754", "coach-body.js?v=202612170754", "coach-adapt.js?v=202612170754",
+  "coach-pages.js?v=202612170754", "coach.js?v=202612170754", "coach-program.js?v=202612170754", "gym-ui.js?v=202612170754", "app-gym.js?v=202612170754", "session.js?v=202612170754", "tab-strength.js?v=202612170754", "tab-body.js?v=202612170754", "tabs.js?v=202612170754", "tab-schedule.js?v=202612170754", "tab-train.js?v=202612170754", "tab-coach.js?v=202612170754",
+  "onboarding.js?v=202612170754", "settings.js?v=202612170754", "account.js?v=202612170754", "icon-192.png?v=202612170754", "apple-touch-icon.png?v=202612170754", "manifest.webmanifest"
 ];
 
 self.addEventListener("install", (e) => {
