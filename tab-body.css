@@ -19,6 +19,7 @@ html.phone .gb-tag { align-self: flex-start; font-size: 12px; line-height: 16px;
 .gb-chart .now { fill: #141416; stroke: #8fe3b5; stroke-width: 2.5; }
 html.phone .gb-pace { margin: 4px 0 0; font-size: 13px; line-height: 18px; color: var(--p-body); }
 html.phone .gb-pace.dim { color: var(--p-mut); margin: 0; }
+html.phone .gb-ask { align-self: flex-start; min-height: 44px; padding: 0; font-size: 14px; text-align: left; }
 html.phone .gb-last { margin: 4px 0 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--p-mut); }
 html.phone .gb-last i { width: 12px; height: 12px; border-radius: 4px; box-shadow: inset 0 0 0 1.6px var(--p-mut); flex: none; }
 html.phone .gb-act { min-height: 52px; border-radius: 999px; font-size: 17px; gap: 8px; }

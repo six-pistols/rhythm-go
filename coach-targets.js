@@ -1045,6 +1045,16 @@ const CoachTargets = (function () {
     else Object.assign(out, { verdict: "slow", tone: null, title: "A little slow", text: `${move}; aim for ${fmt(U.PACE_LO)}–${fmt(U.PACE_HI)}. Walk a bit more and try the coach's food tip.` });
     return out;
   }
+  // Friend edition without a target weight: the trend as it is, no call on it and no date (Coach C)
+  function no_goal_pace(pc) {
+    const out = { ...pc, goal: null, to_go: null, projected: null, projected_label: null, tone: null };
+    if (nz(pc.rate) === null) {
+      if (pc.verdict === "early") Object.assign(out, { title: "Trend shows soon", text: pc.text.replace("The pace needs", "The trend needs") });
+      return out;
+    }
+    const move = Math.abs(pc.rate) >= 0.05 ? `${pc.rate > 0 ? "Down" : "Up"} ${fmt(Math.abs(pc.rate))} kg a week` : "About level";
+    return Object.assign(out, { verdict: pc.verdict === "checking" ? "checking" : "trend", title: null, text: `${move} over the last 3 weeks (${pc.n} weigh-ins).` });
+  }
   function daily_avg7(g, td, days) {
     days = days || 45;
     const pts = clean_weigh_ins(weigh_ins(g).filter((p) => p[0] <= td)), out = [];
@@ -1062,8 +1072,12 @@ const CoachTargets = (function () {
   }
   function phase(g, st, td) {
     const names = P().phase_names;
-    const target = Number(st.goal_kg || P().goal_kg), lo = target - 1, hi = target + 1;
     const ser = daily_avg7(g, td);
+    if (!(st.goal_kg || P().goal_kg)) {                                      // friend edition, no target weight: no phase to show or change
+      const w = ser.length ? ser[ser.length - 1][1] : null;
+      return { id: "cut", name: null, since: td, target: null, band: null, weight: w !== null ? pyRound(w, 1) : null, inside: false, drifting: false, note: null, next: null };
+    }
+    const target = Number(st.goal_kg || P().goal_kg), lo = target - 1, hi = target + 1;
     const cur = isDict(st.phase) ? st.phase : {};
     let pid = has(names, cur.id) ? cur.id : "cut";
     let since = U.d(cur.since || "") || td;
@@ -1091,7 +1105,7 @@ const CoachTargets = (function () {
     set_seconds, cardio_pace, cardio_minutes, estimate_minutes, estimate_for, fail_text, preferred_twin, next_session, week_sessions, visits,
     // minimal pieces for the targets parity (WP2b / WP2c own these)
     ramp_steps, ramp_map, ramp_day, back_from_break, apply_ramp, away_info, flat_streak, plateau, apply_plateau, rep_drops, slipping, stalled_lifts, pulse, hrv_low,
-    easy_week, slow_the_cut, ask_effect, week_sets, plan_sets, volume, extra_set, clean_weigh_ins, pace_call, pace, daily_avg7, phase, hold_pace,
+    easy_week, slow_the_cut, ask_effect, week_sets, plan_sets, volume, extra_set, clean_weigh_ins, pace_call, pace, no_goal_pace, daily_avg7, phase, hold_pace,
     WELCOME_BACK, INJURED_LINE, CREATINE_TEXT, CREATINE_QUIET, CREATINE_FIT,
   };
 })();

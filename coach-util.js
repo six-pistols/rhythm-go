@@ -136,10 +136,12 @@ const CoachUtil = (function () {
   const clone = (x) => JSON.parse(JSON.stringify(x));
   const profile = { P: clone(DEFAULT_PROFILE) };
   const MODE = { gym: false };                                          // Coach.build(opts.gym): the friend's edition (the owner's runs never set it)
-  function make_profile(p) { return Object.assign(clone(DEFAULT_PROFILE), clone(p || {})); }
-  function use_profile(p, fn) {                                         // run fn with the profile in force, then put the old one back
+  // Rhythm GO: a friend who skipped target weight or height has none; the default numbers above are never used for them
+  const GYM_PROFILE = { goal_kg: null, height_cm: null, phase_names: { cut: "Getting to your target", hold: "Hold and build" }, archer_from: null };
+  function make_profile(p, gym) { return Object.assign(clone(DEFAULT_PROFILE), gym ? clone(GYM_PROFILE) : {}, clone(p || {})); }
+  function use_profile(p, fn, gym) {                                    // run fn with the profile in force, then put the old one back; gym: the friend's edition
     const old = profile.P;
-    profile.P = make_profile(p);
+    profile.P = make_profile(p, gym);
     try { return fn(); } finally { profile.P = old; }
   }
 
@@ -337,7 +339,7 @@ const CoachUtil = (function () {
     pyRound, gfmt, fmt, num, floorDiv, pyMod, divmod, sum, int, isNum, truthy, nz,
     cmp, sorted, maxBy, minBy, items,
     MONTHS, MON_ABBR, DAY_NAMES, DAY_LONG, d, to_ord, from_ord, parse, add_days, days_between, weekday, monday_of, short, day_short, around_month,
-    DEFAULT_PROFILE, profile, MODE, make_profile, use_profile, clone,
+    DEFAULT_PROFILE, GYM_PROFILE, profile, MODE, make_profile, use_profile, clone,
     MAIN_RANGE, ACCESSORY_RANGE, ISO_RANGE, BICEP_CURL, ISOLATION, REPS_FIRST, REPS_FIRST_RANGE, BW_START, HEAVY_RANGE, LIGHT_RANGE, TOO_LIGHT,
     HEAVY_PCT, LIGHT_PCT, ASSUMED_REPS, UNDULATE, DAY_RANGES, BIG_UP, STEP, BIG_STEP, DB_STEP, PACE_LO, PACE_HI, PACE_FAST, CUT_FAST, EASY_DAYS,
     FINISHERS, PULSE_UP, DELOAD, ASSIST_RANGE, ASSIST_STEP, ADDED_STEP, DIP_ADDED_RANGE, CABLE, CABLE_MIN, NO_SPOTTER, NO_SPOTTER_NOT, BIG_COMPOUND,

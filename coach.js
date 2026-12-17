@@ -38,8 +38,9 @@ const Coach = (function () {
     T.begin_history_cache(g);                                                // history(g) is worked out once per build
     let c;
     U.MODE.gym = !!opts.gym;                                                 // friend edition (gym/app-gym.js passes gym: true); the owner's builds leave it off
-    try { c = U.use_profile(opts.profile, () => _build(g, st, td, opts.planned || [], opts.health || null)); } finally { T.end_history_cache(); U.MODE.gym = false; }
+    try { c = U.use_profile(opts.profile, () => _build(g, st, td, opts.planned || [], opts.health || null), U.MODE.gym); } finally { T.end_history_cache(); U.MODE.gym = false; }
     Object.defineProperty(c, "_profile", { value: opts.profile || null, enumerable: false });   // planForPhone runs under the same profile
+    Object.defineProperty(c, "_gym", { value: !!opts.gym, enumerable: false });
     return c;
   }
 
@@ -57,6 +58,7 @@ const Coach = (function () {
     const cstart = (cr.on === undefined ? true : cr.on) ? U.d(cr.start || "") : null;
     const cday = cstart ? U.days_between(cstart, td) : null;
     let pc = pick("pace")(g, goal, td, st, cday !== null && cday >= T.CREATINE_QUIET ? U.add_days(cstart, T.CREATINE_FIT) : null);
+    if (!(st.goal_kg || P.goal_kg)) pc = pick("no_goal_pace")(pc);            // friend edition, no target weight: a plain trend, no weight calls
     const ph = pick("phase")(g, st, td);
     if (ph.id === "hold") pc = pick("hold_pace")(pc, ph);                    // rev. 4: at the target weight the cut talk stops; lifts lead
     const ret = rm.return;
@@ -183,7 +185,7 @@ const Coach = (function () {
   const hhmm = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}T${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 
   function planForPhone(c, td) {
-    return U.use_profile(c._profile, () => _plan(c, td || c.td));
+    return U.use_profile(c._profile, () => _plan(c, td || c.td), c._gym);
   }
 
   function _plan(c, td) {

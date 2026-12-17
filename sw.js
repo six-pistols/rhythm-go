@@ -5,10 +5,10 @@
 const KEEP = "rgym-shell-v13";
 // The page and its files as they are named once published: gym/* and the shared web files all sit in the repo root.
 const SHELL = [
-  "./", "style.css?v=202612162356", "phone.css?v=202612162356", "lift-page.css?v=202612162356", "history.css?v=202612162356", "gym.css?v=202612162356", "onboarding.css?v=202612162356", "tab-strength.css?v=202612162356", "tab-body.css?v=202612162356", "gym-tabs.css?v=202612162356", "config.js?v=202612162356", "exercises.js?v=202612162356", "logic.js?v=202612162356",
-  "lift-guide.js?v=202612162356", "lift-page.js?v=202612162356", "history.js?v=202612162356", "cloud.js?v=202612162356", "rhythm-data.js?v=202612162356", "privacy.js?v=202612162356", "coach-util.js?v=202612162356", "coach-targets.js?v=202612162356", "coach-body.js?v=202612162356", "coach-adapt.js?v=202612162356",
-  "coach-pages.js?v=202612162356", "coach.js?v=202612162356", "coach-program.js?v=202612162356", "gym-ui.js?v=202612162356", "app-gym.js?v=202612162356", "session.js?v=202612162356", "tab-strength.js?v=202612162356", "tab-body.js?v=202612162356", "tabs.js?v=202612162356", "tab-schedule.js?v=202612162356", "tab-train.js?v=202612162356", "tab-coach.js?v=202612162356",
-  "onboarding.js?v=202612162356", "settings.js?v=202612162356", "account.js?v=202612162356", "icon-192.png?v=202612162356", "apple-touch-icon.png?v=202612162356", "manifest.webmanifest"
+  "./", "style.css?v=202612170751", "phone.css?v=202612170751", "lift-page.css?v=202612170751", "history.css?v=202612170751", "gym.css?v=202612170751", "onboarding.css?v=202612170751", "tab-strength.css?v=202612170751", "tab-body.css?v=202612170751", "gym-tabs.css?v=202612170751", "config.js?v=202612170751", "exercises.js?v=202612170751", "logic.js?v=202612170751",
+  "lift-guide.js?v=202612170751", "lift-page.js?v=202612170751", "history.js?v=202612170751", "cloud.js?v=202612170751", "rhythm-data.js?v=202612170751", "privacy.js?v=202612170751", "coach-util.js?v=202612170751", "coach-targets.js?v=202612170751", "coach-body.js?v=202612170751", "coach-adapt.js?v=202612170751",
+  "coach-pages.js?v=202612170751", "coach.js?v=202612170751", "coach-program.js?v=202612170751", "gym-ui.js?v=202612170751", "app-gym.js?v=202612170751", "session.js?v=202612170751", "tab-strength.js?v=202612170751", "tab-body.js?v=202612170751", "tabs.js?v=202612170751", "tab-schedule.js?v=202612170751", "tab-train.js?v=202612170751", "tab-coach.js?v=202612170751",
+  "onboarding.js?v=202612170751", "settings.js?v=202612170751", "account.js?v=202612170751", "icon-192.png?v=202612170751", "apple-touch-icon.png?v=202612170751", "manifest.webmanifest"
 ];
 
 self.addEventListener("install", (e) => {

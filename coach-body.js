@@ -63,7 +63,7 @@ const CoachBody = (function () {
     return vr ? U.sum(xs.map((x, i) => (x - mx) * (ys[i] - my))) / vr : 0.0;
   }
   function corridor(start, goal) {
-    if (!truthy(start) || start.kg <= goal) return null;
+    if (!truthy(start) || goal === null || goal === undefined || start.kg <= goal) return null;
     const s = U.d(start.date);
     const wk = (r) => (start.kg - goal) / r;
     return { date: start.date, kg: start.kg, lo: U.PACE_LO, hi: U.PACE_HI,
@@ -160,6 +160,7 @@ const CoachBody = (function () {
     if (truthy(out.shoulders) && truthy(out.waist)) {
       const r = out.shoulders / out.waist;
       out.ratio = pyRound(r, 2);
+      if (!truthy(P().height_cm)) { out.target = null; return out; }         // friend edition, no height: the numbers only, no tape targets
       out.pct = pyRound(Math.min(1.0, r / ADONIS), 3);
       out.waist_for = pyRound(out.shoulders / ADONIS, 1);
       out.shoulders_for = pyRound(out.waist * ADONIS, 1);

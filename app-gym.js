@@ -161,7 +161,7 @@ function apply([gym, coachFile]) {
 // there is no etag), and only used when nothing waits in the write queue (those changes are on top of the file the key names).
 const PLAN_KEY = PFX + "plan";
 function hash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + s.length; }
-const planKey = () => ["v2", today(), S.keys.gym, S.keys.coach, GQ.length].join("|");
+const planKey = () => ["v3", today(), S.keys.gym, S.keys.coach, GQ.length].join("|");
 function keptPlan(key) {
   if (DEMO || GQ.length) return null;
   try { const k = JSON.parse(localStorage.getItem(PLAN_KEY)); return k && k.key === key && k.plan ? k.plan : null; } catch { return null; }

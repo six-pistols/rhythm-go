@@ -685,7 +685,7 @@ const CoachAdapt = (function () {
         "+1,000 a week when the average is within 500 of the target; cap 8,000", `Monday ${U.short(next_mon)}`,
         "Paluch 2022: benefits keep rising to ~8,000-10,000 a day under 60", null, "add");
     }
-    std("pace", "weight", "Cut pace", `${U.PACE_LO}-${U.PACE_HI} kg a week down to ${fmt(st.goal_kg || P().goal_kg)} kg`,
+    if (st.goal_kg || P().goal_kg) std("pace", "weight", "Cut pace", `${U.PACE_LO}-${U.PACE_HI} kg a week down to ${fmt(st.goal_kg || P().goal_kg)} kg`,
       "Slow enough to keep your strength, fast enough to see progress. Too fast: eat a bit more. Stalled: walk more first, plus one food habit at a time.",
       [{ label: "Rate", value: nz(pc.rate) !== null ? `${fmt(pc.rate)} kg/week` : "not enough weigh-ins yet" }, { label: "7-day average", value: truthy(bw) ? `${fmt(bw)} kg` : "–" }],
       "Corridor 0.25-0.5 kg/week (7-day average); faster than 0.5 while lifts slip = hold loads", "Every weigh-in", "Helms 2014: about 0.5-1% of body weight a week keeps muscle");
@@ -739,7 +739,8 @@ const CoachAdapt = (function () {
     const out = [];
     const goal = st.goal_kg || P().goal_kg;
     const latest = nz(pc.latest), rate = nz(pc.rate), n = pc.n || 0;
-    if (latest === null || rate === null) {
+    if (!goal) { /* friend edition, no target weight: no weight forecast */ }
+    else if (latest === null || rate === null) {
       out.push({ id: "weight", topic: "weight", lift: null, what: `${fmt(goal)} kg`, when: null, range: null, confidence: "none",
         basis: `${n} weigh-ins in the last 3 weeks; ${FIT_MIN} spread over 2 weeks give a first forecast`, if_then: "Weigh in most days, any time (the app adjusts for the time of day)" });
     } else if (latest <= goal) {

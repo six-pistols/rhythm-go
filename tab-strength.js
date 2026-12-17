@@ -78,11 +78,13 @@ const TabStrength = (() => {
       el("div", { class: "gs-bar" }, el("i", { style: `width:${(Math.max(0.02, Math.min(1, frac)) * 100).toFixed(0)}%` }))]);
   }
   function hero() {
-    const b = board(), hd = (b.strength || {}).headline || {}, goal = goalLifts(), ms = b.milestone;
+    const b = board(), hd = (b.strength || {}).headline || {}, ms = b.milestone;
+    const noKg = !(Number(S.st.goal_kg || (S.st.profile || {}).goal_kg) > 0) && !Object.keys(S.gym.weights || {}).length;   // nothing to set lift goals from
+    const goal = noKg ? [] : goalLifts();
     return el("section", { class: "card gs-hero" },
       hd.verdict ? el("span", { class: `gs-tag ${vTone(hd.verdict)}` }, /^building/i.test(hd.verdict) ? "Needs 3 sessions" : hd.verdict) : null,
       el("h2", {}, "Your lifts toward their goals"),
-      goal.length ? el("div", { class: "gs-goals" }, ...goal.map(liftRow)) : el("p", { class: "ph-none" }, "Log a few sessions and your lifts show here, each against its goal."),
+      goal.length ? el("div", { class: "gs-goals" }, ...goal.map(liftRow)) : el("p", { class: "ph-none" }, noKg ? "Add your weight to get lift goals" : "Log a few sessions and your lifts show here, each against its goal."),
       hd.sub ? el("p", { class: "gs-sub" }, hd.sub) : null,
       ms && ms.text ? el("p", { class: `gs-ms ${ms.reached ? "ok" : ""}` }, el("i", { "aria-hidden": "true" }, ms.reached ? "✓" : "◎"), ms.text) : null,
       b.phase_line ? el("p", { class: "gs-sub" }, b.phase_line) : null);

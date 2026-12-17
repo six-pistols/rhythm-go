@@ -338,15 +338,19 @@ const CoachPages = (function () {
       for (const x of ((prog.tail || {})[sp.name]) || []) for (const n of Array.isArray(x) ? x : [x]) add(n, sp.name);
     }
     const h = T.history(g), pts = T.weigh_ins(g);
-    const goal = Number(truthy(st.goal_kg) ? st.goal_kg : P().goal_kg);
+    let goal = Number(truthy(st.goal_kg) ? st.goal_kg : P().goal_kg) || null, own_bw = false;
     const a7 = _avg7_at(g, td);
+    if (goal === null) {                                                     // friend edition, no target weight: goals from the latest 7-day average weight
+      const seen = pts.filter((p) => p[0] <= td), w = seen.length ? _avg7_at(g, seen[seen.length - 1][0]) || seen[seen.length - 1][1] : null;
+      if (w) { goal = pyRound(w / 2.5) * 2.5; own_bw = true; }               // no weigh-ins either: no lift goals
+    }
     const bw_now = truthy(a7) ? a7 : (pts.length ? pts[pts.length - 1][1] : goal);
     const stages = isDict(st.lift_stage) ? st.lift_stage : {};
     const mnext = {};
     for (const m of (ms || {}).next || []) mnext[m.label.toLowerCase()] = m;
     const out = [];
     for (const n of names) {
-      const t = _target_of(n);
+      const t = goal === null ? null : _target_of(n);
       const scale = L.isScale(n);
       const allr = _fixed_sessions(g, st, h, pts, n, "2000-01-01", td).map((r) => {
         const bw = scale && r[2] !== null ? T.bw_on(pts, U.d(r[0])) : null;
@@ -426,7 +430,9 @@ const CoachPages = (function () {
         const what = item.next_milestone === "Bodyweight" ? "bodyweight" : item.next_milestone;
         item.milestone_text = `Next target: ${what}`;
         item.bar_sub = t[0] === "load"
-          ? (Math.abs(tx - 1) < 0.01 ? `Goal: ${n.toLowerCase().includes("press") ? "press" : "lift"} your target body weight (${fmt(goal)} kg)`
+          ? own_bw ? (Math.abs(tx - 1) < 0.01 ? `Goal: ${n.toLowerCase().includes("press") ? "press" : "lift"} your body weight (${fmt(goal)} kg)`
+            : `Goal: ${fmt(tk)} kg, set from your body weight (${fmt(goal)} kg)`)
+          : (Math.abs(tx - 1) < 0.01 ? `Goal: ${n.toLowerCase().includes("press") ? "press" : "lift"} your target body weight (${fmt(goal)} kg)`
             : `Goal: ${fmt(tk)} kg, set from your ${fmt(goal)} kg target weight`)
           : (what === "bodyweight" ? "target: bodyweight" : `target: bodyweight ${what}`);
         if (item.pct_of_target !== null) {
@@ -542,8 +548,8 @@ const CoachPages = (function () {
     }
     const enough = rel.avg_pct !== null;
     const headline = enough ? `${rel.avg_pct >= 0 ? "+" : "−"}${fmt(Math.abs(pyRound(rel.avg_pct)))}% stronger per kg this block` : "Needs 3 sessions";
-    const tgt = fmt(ph.target);
-    const phase_line = ph.id === "hold" ? `Holding ${tgt} ✓` : ph.weight !== null && ph.weight !== undefined ? `Getting to ${tgt} · ${fmt(ph.weight)} kg` : `Getting to ${tgt}`;
+    const tgt = nz(ph.target) === null ? null : fmt(ph.target);
+    const phase_line = nz(ph.target) === null ? null : ph.id === "hold" ? `Holding ${tgt} ✓` : ph.weight !== null && ph.weight !== undefined ? `Getting to ${tgt} · ${fmt(ph.weight)} kg` : `Getting to ${tgt}`;
     const n = c.next || {};
     const items = n.items || [];
     const main = items.length ? items[0] : null;
